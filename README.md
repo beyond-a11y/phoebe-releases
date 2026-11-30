@@ -19,6 +19,10 @@ the tester guide attached to the same release.
 - Windows and your security software keep their own records of file activity. Phoebe cannot
   change that.
 
+## Accessibility
+
+Phoebe's own screens, its saved report and its remediation record are built to WCAG 2.2 AA. The [Accessibility Conformance Report](ACR-VPAT-2.5-WCAG.md) (VPAT 2.5, WCAG edition, 29 November 2026) shows every WCAG 2.2 Level A and AA criterion supported or not applicable, except 3.1.2 Language of Parts, which is partially supported.
+
 Questions or problems: info@beyond-a11y.com
 
 Beyond-A11y, LLC
