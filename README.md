@@ -23,9 +23,18 @@ it; each release lists where to get the source of the components it bundles.
 
 ## Your documents stay on your computer
 
-- Phoebe does not use the internet. Nothing is uploaded, and there is no tracking or usage
-  reporting.
+- Phoebe sends none of your documents anywhere. Nothing is uploaded, and there is no
+  tracking or usage reporting. Its only network use is for subscribers: when a paid
+  period is over, it sends the activation code, and nothing else, to Beyond-A11y to
+  confirm the plan is still paid. The free tier and the 30-day trial never connect.
 - Phoebe saves files only in the folder you choose.
+- Phoebe's window is drawn by Microsoft Edge WebView2, a Windows component.
+  When the window starts, WebView2 may ask Windows' Web Account Manager
+  about the Microsoft account signed in to Windows, and Windows may then
+  update its own sign-in caches in `%LOCALAPPDATA%\Microsoft` (TokenBroker,
+  IdentityCache, OneAuth). These are Windows' files; they hold no document
+  data, and nothing about your documents leaves the computer. This can
+  happen whether or not Phoebe runs as administrator.
 - While it works, Phoebe creates a temporary folder whose name starts with `.phoebe-work-`
   inside the folder you chose. It can hold pieces of your PDF. Phoebe deletes it before it
   finishes. If Phoebe or your computer stops unexpectedly, the next start offers to clean it up.
