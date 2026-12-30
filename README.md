@@ -18,7 +18,7 @@ which.
 
 Each release lists the installer's size and SHA-256, so you can check your download.
 
-This repository holds the installer only. Phoebe's own source code (MPL 2.0) is installed with
+This repository holds the installer and its documents. Phoebe's own source code (MPL 2.0) is installed with
 it; each release lists where to get the source of the components it bundles.
 
 ## Your documents stay on your computer
@@ -48,5 +48,11 @@ Phoebe's own screens, its saved report and its remediation record are built to W
 ## Support
 
 Questions, problems or licensing: info@beyond-a11y.com
+
+- [Support terms](SUPPORT.md): hours, response times and supported versions.
+- [Guide for IT administrators](ADMIN-GUIDE.md): requirements, silent install, licences, network use and what Phoebe
+  writes.
+- Monthly, annual and Enterprise (25 seats) plans:
+  [Phoebe on beyond-a11y.com](https://www.beyond-a11y.com/product-page/phoebe-by-beyond-a11y).
 
 Beyond-A11y, LLC
