@@ -402,7 +402,7 @@ in the user's own browser; from 0.0.27 Phoebe opens them in its own window.
   `state\logs\phoebe.log`. Do not send documents unless Beyond-A11y asks and
   you are free to share them.
 - Hours: Monday to Friday, 9 to 5 Eastern.
-- Enterprise plans: a reply within one business day (Monday to Friday). A time
+- Enterprise plans: a reply within 3 business days (Monday to Friday). A time
   for a fix is not guaranteed.
 - Free use, without a paid plan: help by email when time allows, with no
   promised timing.

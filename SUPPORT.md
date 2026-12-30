@@ -54,7 +54,7 @@ Please do not report them in public first.
 - Security reports go to the founder and are answered as soon as possible.
 - Free use, without a paid plan: help by email when time allows, with no
   promised timing. Paid plans come first.
-- Enterprise plans: a reply within one business day (Monday to Friday). A
+- Enterprise plans: a reply within 3 business days (Monday to Friday). A
   time for a fix is not guaranteed.
 
 ## What Phoebe does and does not claim
