@@ -44,7 +44,7 @@ Beyond-A11y, info@beyond-a11y.com
 
 All testing for this report was done on 30 December 2026 on the source code of 0.0.37, run by its own local server.
 
-**Where it was tested.** The screens were tested in Chromium 159, the browser engine family that WebView2 also uses, on Linux. The installed Windows window itself was not run for this report. What the window adds or takes away was checked in its source code and Microsoft's documentation (see 1.4.4).
+**Where it was tested.** The screens were tested in Chromium 159, the browser engine family that WebView2 also uses, on Linux. The installed Windows window itself was not run for this report, except for the zoom check added on 31 December 2026 (see 1.4.4). What else the window adds or takes away was checked in its source code and Microsoft's documentation.
 
 1. **Automated testing.** axe-core 4.14.1, WCAG 2.0, 2.1 and 2.2 A and AA rules: 0 violations.
    - 202 screen states, from 31 test situations, in light and dark themes at 1280 CSS pixels wide, and the main ones at 320. Each was also tested with every closed section opened.
@@ -124,7 +124,7 @@ All testing for this report was done on 30 December 2026 on the source code of 0
 | 1.3.4 Orientation (Level AA) | Supports | Works in any orientation and width. |
 | 1.3.5 Identify Input Purpose (Level AA) | Supports | The one field about the user, the name for the record, has `autocomplete="name"`. |
 | 1.4.3 Contrast (Minimum) (Level AA) | Supports | Measured from pixels in every state and both themes: 6.07 to 1 or more. No axe-core contrast violations. Pictures of the user's pages show the document's own colours. |
-| 1.4.4 Resize Text (Level AA) | Partially Supports | The screens reflow with nothing lost at 320 CSS pixels wide, the width of 400 percent zoom. The saved report and record open in a browser, where zoom works as usual. In Phoebe's own window, the Ctrl+Plus and Ctrl+Minus zoom keys are switched off, so zooming there needs Ctrl with the mouse wheel. That leaves keyboard users without a way to enlarge text inside Phoebe. Mouse-wheel zoom, and Windows' own text size and display scale settings, were not tested in the window for this report. |
+| 1.4.4 Resize Text (Level AA) | Partially Supports | The screens reflow with nothing lost at 320 CSS pixels wide, the width of 400 percent zoom. The saved report and record open in a browser, where zoom works as usual. Phoebe's own window can't be zoomed: Ctrl+Plus, Ctrl+Minus and Ctrl with the mouse wheel do nothing there (checked on the installed window on 31 December 2026). The window does follow Windows' own text size setting; this was seen at 110 percent, and larger settings and display scale were not tested. Corrected on 31 December 2026: this row first said that Ctrl with the mouse wheel zooms the window. |
 | 1.4.5 Images of Text (Level AA) | Supports | Phoebe's interface uses no images of text. Pictures of the user's document pages are essential: they show the user where a problem is in their own file. |
 | 1.4.10 Reflow (Level AA) | Supports | At 320 CSS pixels the page, the saved report and the record don't scroll sideways. Wide data tables scroll inside their own named, focusable region, which the criterion allows for data tables. |
 | 1.4.11 Non-text Contrast (Level AA) | Supports | Control edges and checkboxes measured 3 to 1 or more, and the focus outline is visible against what is behind it. Icon colours were measured for the November report and have not changed. |

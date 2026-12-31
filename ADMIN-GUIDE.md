@@ -391,8 +391,8 @@ stay where they saved them.
 Phoebe's published Accessibility Conformance Report (VPAT 2.5, WCAG edition,
 30 December 2026) covers **Phoebe 0.0.37**:
 <https://github.com/beyond-a11y/phoebe-releases/blob/main/ACR-VPAT-2.5-WCAG.md>.
-One criterion is partially supported, 1.4.4 Resize Text: the Ctrl+Plus and
-Ctrl+Minus zoom keys don't work in Phoebe's window. The report says what was
+One criterion is partially supported, 1.4.4 Resize Text: Phoebe's window
+can't be zoomed, by keyboard or by mouse wheel. The report says what was
 tested on this version and what rests on earlier ones.
 
 ## Support
