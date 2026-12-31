@@ -389,11 +389,11 @@ stay where they saved them.
 ## Accessibility Conformance Report
 
 Phoebe's published Accessibility Conformance Report (VPAT 2.5, WCAG edition,
-29 November 2026) covers **Phoebe 0.0.24** and the changes made for the next
-build after its screen reader evaluation:
+30 December 2026) covers **Phoebe 0.0.37**:
 <https://github.com/beyond-a11y/phoebe-releases/blob/main/ACR-VPAT-2.5-WCAG.md>.
-It has not been updated for later versions. It describes the screens as opened
-in the user's own browser; from 0.0.27 Phoebe opens them in its own window.
+One criterion is partially supported, 1.4.4 Resize Text: the Ctrl+Plus and
+Ctrl+Minus zoom keys don't work in Phoebe's window. The report says what was
+tested on this version and what rests on earlier ones.
 
 ## Support
 

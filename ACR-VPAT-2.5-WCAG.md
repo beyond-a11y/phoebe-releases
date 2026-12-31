@@ -2,24 +2,20 @@
 
 **WCAG Edition** (based on VPAT® Version 2.5)
 
-> Approved by Beyond-A11y on 29 November 2026. The evidence for every "Supports" is listed under "Evaluation methods used": each one rests on a measured or observed result, not on intent.
+> Published by Beyond-A11y on 30 December 2026. It replaces the report of 29 November 2026. "Evaluation methods used" says what each result rests on, and what was not tested.
 
 ## Name of product and version
 
-Phoebe, PDF accessibility checker and fixer for Windows. This report covers:
-- Phoebe 0.0.24, the tester release published on 29 November 2026;
-- the changes made for the next build after the screen reader evaluation of 0.0.24.
-
-Where the two differ, the remarks say so.
+Phoebe by Beyond A11y, PDF accessibility checker and fixer for Windows, version 0.0.37 (released 26 December 2026).
 
 ## Report date
 
-29 November 2026
+30 December 2026
 
 ## Product description
 
 Phoebe checks PDF files against PDF/UA-1 and WCAG 2.2, fixes what it can in a copy of the file, and shows a person what still needs their judgement. It runs entirely on the user's computer.
-- Its interface is a web page served by Phoebe itself on the computer's local address (127.0.0.1) and opened in the user's own browser.
+- It opens in its own window. The window shows pages that Phoebe itself serves on the computer's local address (127.0.0.1), drawn by Microsoft Edge WebView2, a Windows component.
 - It saves two HTML files the user asks for: the accessibility report and the remediation record.
 - A command line (`phoebe check`, `phoebe fix`) gives the same checks as plain text.
 
@@ -30,7 +26,7 @@ Beyond-A11y, info@beyond-a11y.com
 ## Notes
 
 **In scope:**
-- Phoebe's interface page, in every state a user reaches: start, results, confirm, fixing, draft review, the Tags panel, the remediation record, batch setup, progress and results, activation, and saving and loading decisions.
+- Phoebe's window and every screen in it: start, results, confirm, draft review, the Tags panel, the remediation record, batch setup and results, licence notes, saved decisions, clean-up after an interrupted run, and error messages.
 - The saved accessibility report.
 - The saved remediation record.
 - The page's messages and the screen reader announcements.
@@ -38,7 +34,6 @@ Beyond-A11y, info@beyond-a11y.com
 **Out of scope:**
 - **Windows' own file windows,** which Phoebe opens to choose files and folders. They are part of the operating system.
 - **The installer,** a standard Inno Setup wizard, which is third-party software.
-- **The black console window** that shows Phoebe is running. It is plain text in the Windows console.
 - **The PDFs Phoebe fixes.** They are the user's documents, and Phoebe's own checks report on them; their conformance is not claimed here.
 
 **Pictures of document pages.** Phoebe shows pictures of the user's PDF pages beside some findings. A picture marks the spot with a red ring and an arrow, and has alternative text that names the page, the place on it and the finding. The pictures are images of the user's content, so their own colours and text are the document's, not Phoebe's.
@@ -47,24 +42,24 @@ Beyond-A11y, info@beyond-a11y.com
 
 ## Evaluation methods used
 
-1. **Automated testing.** axe-core 4.12.1 (rule sets wcag2a, wcag2aa, wcag21a, wcag21aa and wcag22aa) in Microsoft Edge 158, against Phoebe's own installed server.
-   - 82 interface states in light and dark themes, 0 violations.
-   - The states covered the four sample files' full check, fix, draft review, Tags panel and saved-report flows, plus the batch, activation and decisions screens.
-   - The saved report and the remediation record were rerun on 29 November 2026: 0 violations in either theme.
-2. **Keyboard testing.** Every visible, enabled control in each of those states was reached with Tab from the top of the page.
-   - Each control showed a focus outline of at least 2 pixels that nothing covered.
-   - Disclosures were swept both closed and open.
-   - The test was built so that it could fail: a raised control's resting shadow didn't count as a focus indicator.
-3. **Screen reader testing.** An accessibility specialist did a full pass of 0.0.24 with NVDA and Firefox. Every finding from it was fixed for the next build.
-   - The findings: "unavailable" announced on a pressed button; tab names without counts; column alignment; icon colours; no mark on the spot in pictures; the progress shown as an animation; the batch summary's wording.
-   - An emulated screen reader baseline with Malimbe recorded the accessibility tree, the Tab order and every live announcement on 23 screens of 0.0.24.
-4. **Measured checks on 29 November 2026, on the next build's code, light and dark:**
-   - **Text spacing:** WCAG 1.4.12 values applied, nothing clipped, axe still 0 violations.
-   - **Reflow:** at 320 CSS pixels wide, the page doesn't scroll sideways, and neither do the saved report and record.
-   - **Control boundaries and focus outline:** every control's edge and the focus outline measured against what is behind them. The lowest focus outline was 4.36 to 1. The native checkboxes were measured from their drawn pixels: 7.1 to 1 or better on the light theme, 5.96 to 1 or better on the dark.
-   - **Target size:** no control smaller than 24 by 24 CSS pixels.
-   - **Content on hover or focus:** no element shows content on hover or focus.
-5. **Design review.** Every text and background colour pair in Phoebe's palette meets 4.5 to 1. Every message carries an icon and a word ("Error:", "Note:", "Status:", "Done:"), not colour alone.
+All testing for this report was done on 30 December 2026 on the source code of 0.0.37, run by its own local server.
+
+**Where it was tested.** The screens were tested in Chromium 159, the browser engine family that WebView2 also uses, on Linux. The installed Windows window itself was not run for this report. What the window adds or takes away was checked in its source code and Microsoft's documentation (see 1.4.4).
+
+1. **Automated testing.** axe-core 4.14.1, WCAG 2.0, 2.1 and 2.2 A and AA rules: 0 violations.
+   - 202 screen states, from 31 test situations, in light and dark themes at 1280 CSS pixels wide, and the main ones at 320. Each was also tested with every closed section opened.
+   - These screens used sample results built into Phoebe's own tests. Two real PDFs were also checked and fixed from start to finish, with veraPDF 1.30.4, and the report and record saved from each were tested in both themes and at both widths.
+2. **Keyboard testing.** In each state, every visible, enabled control was reached with Tab, in page order, with a focus outline at least 2 pixels wide that nothing covered.
+3. **Text contrast.** Measured from rendered pixels at the edges of the letters. Lowest: 6.07 to 1 on the screens, 7.88 to 1 in the saved report.
+4. **Reflow, text spacing and target size.** Measured at 320 CSS pixels wide, and with the WCAG 1.4.12 spacing values applied.
+5. **Announcements.** Every live-region message was recorded through a real check, a missing-language error, a fix, and saving the report and the record.
+6. **Language marking.** Two PDFs set to Spanish were checked, and the language marks on their quotes were read in the code of the saved reports and the screen.
+7. **Screen reader testing, on earlier versions.** No screen reader was run on 0.0.37.
+   - An accessibility specialist did a full pass of 0.0.24 with NVDA and Firefox in November 2026. The faults found were fixed.
+   - The same specialist checked the window and its dialogs with NVDA on 14 December 2026, on 0.0.28.
+   - A scripted NVDA pass covered the start screen, its dialogs and the clean-up panel on 0.0.30 to 0.0.33. The 0.0.33 pass had no faults.
+   - The window's screens have not changed since 0.0.33: their files are identical in 0.0.37. The saved report gained one piece of guidance text.
+   - JAWS and Narrator are not part of the evidence.
 
 ## Applicable standards and guidelines
 
@@ -96,7 +91,7 @@ Beyond-A11y, info@beyond-a11y.com
 | 1.3.3 Sensory Characteristics (Level A) | Supports | Instructions name controls by their text, not by shape, colour, size or position. |
 | 1.4.1 Use of Color (Level A) | Supports | Every message has an icon shape and a word as well as its colour. Failed counts in tables are set in bold. The selected tab differs by its fill and in forced colours by the system highlight. |
 | 1.4.2 Audio Control (Level A) | Supports | No sound plays unless the person turns on "Bird sounds" at the top of the page; it is off by default. When on, the birdsong starts only after 4 seconds of a document load. "Turn off the music", which appears with it, or the same switch stops it at once. |
-| 2.1.1 Keyboard (Level A) | Supports | Every function works from the keyboard (keyboard sweep; screen reader pass). Windows' own file windows, which Phoebe opens, are keyboard operable. |
+| 2.1.1 Keyboard (Level A) | Supports | Every control works from the keyboard. Windows' own file windows, which Phoebe opens, are keyboard operable. The zoom keys are covered under 1.4.4. |
 | 2.1.2 No Keyboard Trap (Level A) | Supports | Tab leaves every control, including the Text recognition list and the Tags tree. |
 | 2.1.4 Character Key Shortcuts (Level A) | Supports | There are no single-key shortcuts. The arrow, Home and End keys act only inside the focused tab list or Tags tree, as their patterns expect. |
 | 2.2.1 Timing Adjustable (Level A) | Supports | No time limits apply to the user. |
@@ -104,7 +99,7 @@ Beyond-A11y, info@beyond-a11y.com
 | 2.3.1 Three Flashes or Below Threshold (Level A) | Supports | Nothing flashes. |
 | 2.4.1 Bypass Blocks (Level A) | Supports | "Skip to main content" is the first focusable element, and every region has a heading. |
 | 2.4.2 Page Titled (Level A) | Supports | "Phoebe - PDF accessibility check"; the saved report is titled "Phoebe accessibility report — (file name)"; the record "Remediation record: (file name)". |
-| 2.4.3 Focus Order (Level A) | Supports | Focus moves in a logical order. After each action focus goes to the result's heading, the field to correct, or back to the control pressed. The emulated baseline noted upward jumps where the layout has two columns; the screen reader pass found the order usable. |
+| 2.4.3 Focus Order (Level A) | Supports | Focus moves in a logical order, the same as the order on the page. After a check or a fix, focus goes to the results heading; after an error, to the field to correct; after saving, it stays on the button. |
 | 2.4.4 Link Purpose (In Context) (Level A) | Supports | Links name their destination: the finding they jump to, or the support email address. |
 | 2.5.1 Pointer Gestures (Level A) | Supports | Every action is a single click or key press. |
 | 2.5.2 Pointer Cancellation (Level A) | Supports | Native buttons act on release. |
@@ -128,20 +123,20 @@ Beyond-A11y, info@beyond-a11y.com
 | 1.2.5 Audio Description (Prerecorded) (Level AA) | Not Applicable | No video. |
 | 1.3.4 Orientation (Level AA) | Supports | Works in any orientation and width. |
 | 1.3.5 Identify Input Purpose (Level AA) | Supports | The one field about the user, the name for the record, has `autocomplete="name"`. |
-| 1.4.3 Contrast (Minimum) (Level AA) | Supports | Every text pair in the palette is 4.5 to 1 or more, and axe found no contrast violations in any state or theme. Pictures of the user's pages show the document's own colours. |
-| 1.4.4 Resize Text (Level AA) | Supports | Sizes are in relative units. The page reflows at 320 CSS pixels, the width of 400 percent zoom, with nothing lost. |
+| 1.4.3 Contrast (Minimum) (Level AA) | Supports | Measured from pixels in every state and both themes: 6.07 to 1 or more. No axe-core contrast violations. Pictures of the user's pages show the document's own colours. |
+| 1.4.4 Resize Text (Level AA) | Partially Supports | The screens reflow with nothing lost at 320 CSS pixels wide, the width of 400 percent zoom. The saved report and record open in a browser, where zoom works as usual. In Phoebe's own window, the Ctrl+Plus and Ctrl+Minus zoom keys are switched off, so zooming there needs Ctrl with the mouse wheel. That leaves keyboard users without a way to enlarge text inside Phoebe. Mouse-wheel zoom, and Windows' own text size and display scale settings, were not tested in the window for this report. |
 | 1.4.5 Images of Text (Level AA) | Supports | Phoebe's interface uses no images of text. Pictures of the user's document pages are essential: they show the user where a problem is in their own file. |
 | 1.4.10 Reflow (Level AA) | Supports | At 320 CSS pixels the page, the saved report and the record don't scroll sideways. Wide data tables scroll inside their own named, focusable region, which the criterion allows for data tables. |
-| 1.4.11 Non-text Contrast (Level AA) | Supports | Control edges, checkboxes, the focus outline (4.36 to 1 or more) and message icons meet 3 to 1. The red error and amber note icons are traced in a light colour, so the fill gives the contrast on the light theme and the trace on the dark. |
+| 1.4.11 Non-text Contrast (Level AA) | Supports | Control edges and checkboxes measured 3 to 1 or more, and the focus outline is visible against what is behind it. Icon colours were measured for the November report and have not changed. |
 | 1.4.12 Text Spacing (Level AA) | Supports | With WCAG's spacing values applied, no text was clipped or hidden. |
 | 1.4.13 Content on Hover or Focus (Level AA) | Supports | No content appears on hover or focus. |
 | 2.4.5 Multiple Ways (Level AA) | Not Applicable | Phoebe is a single page whose screens are steps of one process, which the criterion excepts. |
 | 2.4.6 Headings and Labels (Level AA) | Supports | Headings name their sections and labels name their controls. A draft option (for example "Suggest headings") appears both in Options and beside its drafts with the same name, because it is the same setting. |
-| 2.4.7 Focus Visible (Level AA) | Supports | A 3 pixel outline on every focusable element (keyboard sweep). |
-| 2.4.11 Focus Not Obscured (Minimum) (Level AA, 2.2) | Supports | No focused control was covered (keyboard sweep). There are no sticky headers or overlays. |
+| 2.4.7 Focus Visible (Level AA) | Supports | Every control shows an outline of at least 2 pixels on keyboard focus. |
+| 2.4.11 Focus Not Obscured (Minimum) (Level AA, 2.2) | Supports | No focused control was covered. There are no sticky headers or overlays. |
 | 2.5.7 Dragging Movements (Level AA, 2.2) | Supports | Nothing needs dragging. Tags are moved with buttons ("Move up", "Move down" and so on). |
-| 2.5.8 Target Size (Minimum) (Level AA, 2.2) | Supports | Every target is at least 24 by 24 CSS pixels (measured; axe's target-size rule passed). |
-| 3.1.2 Language of Parts (Level AA) | Partially Supports | Phoebe's own words are English and marked so. Findings sometimes quote text from the user's PDF, such as a heading or the text read from a picture. When that PDF is in another language, the quote isn't marked with its language, so a screen reader reads it with English pronunciation. Planned: mark quotes with the document's language, which Phoebe already knows. |
+| 2.5.8 Target Size (Minimum) (Level AA, 2.2) | Supports | Buttons and fields are at least 24 by 24 CSS pixels. Some links in lists and sentences are 17 to 22 pixels tall, and meet the criterion through the space around them or because they are in a sentence (axe-core's target-size rule: 0 violations). |
+| 3.1.2 Language of Parts (Level AA) | Supports | Phoebe's own words are English and marked so. Text quoted from the user's PDF, on the screens and in the saved report, carries the document's language when the document states one. Tested with PDFs marked as Spanish: the quotes were marked as Spanish in both places. When a document doesn't state its language, Phoebe doesn't guess, and says the language is missing. |
 | 3.2.3 Consistent Navigation (Level AA) | Supports | The header, the start panel and the footer keep their place and order on every screen. |
 | 3.2.4 Consistent Identification (Level AA) | Supports | The same function has the same name and icon everywhere ("Copy steps", "Save report", the four message types). |
 | 3.3.3 Error Suggestion (Level AA) | Supports | Errors say how to correct them. For example: "Enter a code such as en-US or es. Or choose Leave empty in the list." |
@@ -155,4 +150,4 @@ Not evaluated.
 
 ## Legal Disclaimer (Beyond-A11y)
 
-This report describes Phoebe's interface, saved report and remediation record as tested on the dates and builds above. It is offered for information and does not warrant conformance of any document checked or fixed with Phoebe. A person still needs to review whether a document is accessible.
+This report describes Phoebe's interface, saved report and remediation record as tested on the date and version above. Results are limited to that version and those conditions. It is offered for information and does not warrant conformance of any document checked or fixed with Phoebe. A person still needs to review whether a document is accessible.
