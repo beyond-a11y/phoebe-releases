@@ -43,7 +43,7 @@ it; each release lists where to get the source of the components it bundles.
 
 ## Accessibility
 
-Phoebe's own screens, its saved report and its remediation record are built to WCAG 2.2 AA. The [Accessibility Conformance Report](ACR-VPAT-2.5-WCAG.md) (VPAT 2.5, WCAG edition, 30 December 2026) covers Phoebe 0.0.37 and shows every WCAG 2.2 Level A and AA criterion supported or not applicable, except 1.4.4 Resize Text, which is partially supported.
+Phoebe's own screens, its saved report and its remediation record are built to WCAG 2.2 AA. The [Accessibility Conformance Report](ACR-VPAT-2.5-WCAG.md) (VPAT 2.5, WCAG edition, 31 December 2026) covers Phoebe 0.0.38 and shows every WCAG 2.2 Level A and AA criterion supported or not applicable.
 
 ## Support
 

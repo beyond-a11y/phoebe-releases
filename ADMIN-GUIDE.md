@@ -1,8 +1,8 @@
 # Phoebe: guide for IT administrators
 
 *For people who deploy and support Phoebe on managed Windows computers.
-Beyond-A11y, LLC. For Phoebe 0.0.37. Written from the code of 0.0.29 and
-brought up to date for 0.0.37 on 30 December 2026; where a behaviour is not
+Beyond-A11y, LLC. For Phoebe 0.0.38. Written from the code of 0.0.29 and
+brought up to date for 0.0.38 on 31 December 2026; where a behaviour is not
 yet measured on an installed build, it says so.*
 
 Phoebe is a desktop program that checks PDF files for accessibility and fixes
@@ -118,7 +118,7 @@ Run as SYSTEM or as another account, it installs into that account's profile.
 Example:
 
 ```bat
-phoebe-0.0.37-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /LOG="%TEMP%\phoebe-setup.log" /LICENCE="\\server\share\phoebe\site.phoebe-licence"
+phoebe-0.0.38-setup.exe /VERYSILENT /SUPPRESSMSGBOXES /LOG="%TEMP%\phoebe-setup.log" /LICENCE="\\server\share\phoebe\site.phoebe-licence"
 ```
 
 A silent install does not start Phoebe afterwards.
@@ -253,7 +253,7 @@ computer talking to itself) on a free port, and accept no connections from
 other computers. Phoebe calls no hosted AI service and downloads no models.
 Its window turns off WebView2's own update checks, SmartScreen lookups and
 background networking for Phoebe's process. A Process Monitor recording of the
-installed 0.0.37 on 25 December 2026, over 10 scenarios, found no connection
+installed 0.0.38 on 31 December 2026, over 10 scenarios, found no connection
 off the computer. A subscription check was not one of those scenarios.
 
 ## What Phoebe writes, and where
@@ -389,11 +389,10 @@ stay where they saved them.
 ## Accessibility Conformance Report
 
 Phoebe's published Accessibility Conformance Report (VPAT 2.5, WCAG edition,
-30 December 2026) covers **Phoebe 0.0.37**:
+31 December 2026) covers **Phoebe 0.0.38**:
 <https://github.com/beyond-a11y/phoebe-releases/blob/main/ACR-VPAT-2.5-WCAG.md>.
-One criterion is partially supported, 1.4.4 Resize Text: Phoebe's window
-can't be zoomed, by keyboard or by mouse wheel. The report says what was
-tested on this version and what rests on earlier ones.
+Every WCAG 2.2 Level A and AA criterion is supported or not applicable. The
+report says what was tested on this version and what rests on earlier ones.
 
 ## Support
 

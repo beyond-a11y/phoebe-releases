@@ -2,15 +2,15 @@
 
 **WCAG Edition** (based on VPAT® Version 2.5)
 
-> Published by Beyond-A11y on 30 December 2026. It replaces the report of 29 November 2026. "Evaluation methods used" says what each result rests on, and what was not tested.
+> Published by Beyond-A11y on 31 December 2026. It replaces the report of 30 December 2026, on version 0.0.37. "Evaluation methods used" says what each result rests on, and what was not tested.
 
 ## Name of product and version
 
-Phoebe by Beyond A11y, PDF accessibility checker and fixer for Windows, version 0.0.37 (released 26 December 2026).
+Phoebe by Beyond A11y, PDF accessibility checker and fixer for Windows, version 0.0.38 (released 31 December 2026).
 
 ## Report date
 
-30 December 2026
+31 December 2026
 
 ## Product description
 
@@ -42,9 +42,9 @@ Beyond-A11y, info@beyond-a11y.com
 
 ## Evaluation methods used
 
-All testing for this report was done on 30 December 2026 on the source code of 0.0.37, run by its own local server.
+The screens, the saved report and the record were tested on 30 December 2026 on the source code of 0.0.37, run by its own local server. The code that makes them is the same in 0.0.38, so those results are used here and were not run again. What changed in 0.0.38 is the window around the screens. That was tested on 31 December 2026 on the installed 0.0.38, on Windows 10.
 
-**Where it was tested.** The screens were tested in Chromium 159, the browser engine family that WebView2 also uses, on Linux. The installed Windows window itself was not run for this report, except for the zoom check added on 31 December 2026 (see 1.4.4). What else the window adds or takes away was checked in its source code and Microsoft's documentation.
+**Where it was tested.** The screens were tested in Chromium 159, the browser engine family that WebView2 also uses, on Linux. In the installed window, zoom, Windows' text size setting and the first screen with NVDA were tested. What else the window adds or takes away was checked in its source code and Microsoft's documentation.
 
 1. **Automated testing.** axe-core 4.14.1, WCAG 2.0, 2.1 and 2.2 A and AA rules: 0 violations.
    - 202 screen states, from 31 test situations, in light and dark themes at 1280 CSS pixels wide, and the main ones at 320. Each was also tested with every closed section opened.
@@ -54,11 +54,11 @@ All testing for this report was done on 30 December 2026 on the source code of 0
 4. **Reflow, text spacing and target size.** Measured at 320 CSS pixels wide, and with the WCAG 1.4.12 spacing values applied.
 5. **Announcements.** Every live-region message was recorded through a real check, a missing-language error, a fix, and saving the report and the record.
 6. **Language marking.** Two PDFs set to Spanish were checked, and the language marks on their quotes were read in the code of the saved reports and the screen.
-7. **Screen reader testing, on earlier versions.** No screen reader was run on 0.0.37.
+7. **Screen reader testing.** On 0.0.38, a scripted NVDA pass covered the first screen of the installed window, at 100 and 200 percent zoom. It read what NVDA sends to be spoken; nobody listened to it. Names, roles and states were as expected, and zooming didn't move focus. The other screens rest on earlier versions:
    - An accessibility specialist did a full pass of 0.0.24 with NVDA and Firefox in November 2026. The faults found were fixed.
    - The same specialist checked the window and its dialogs with NVDA on 14 December 2026, on 0.0.28.
    - A scripted NVDA pass covered the start screen, its dialogs and the clean-up panel on 0.0.30 to 0.0.33. The 0.0.33 pass had no faults.
-   - The window's screens have not changed since 0.0.33: their files are identical in 0.0.37. The saved report gained one piece of guidance text.
+   - The window's screens have not changed since 0.0.33: their files are identical in 0.0.38. The saved report gained one piece of guidance text.
    - JAWS and Narrator are not part of the evidence.
 
 ## Applicable standards and guidelines
@@ -91,7 +91,7 @@ All testing for this report was done on 30 December 2026 on the source code of 0
 | 1.3.3 Sensory Characteristics (Level A) | Supports | Instructions name controls by their text, not by shape, colour, size or position. |
 | 1.4.1 Use of Color (Level A) | Supports | Every message has an icon shape and a word as well as its colour. Failed counts in tables are set in bold. The selected tab differs by its fill and in forced colours by the system highlight. |
 | 1.4.2 Audio Control (Level A) | Supports | No sound plays unless the person turns on "Bird sounds" at the top of the page; it is off by default. When on, the birdsong starts only after 4 seconds of a document load. "Turn off the music", which appears with it, or the same switch stops it at once. |
-| 2.1.1 Keyboard (Level A) | Supports | Every control works from the keyboard. Windows' own file windows, which Phoebe opens, are keyboard operable. The zoom keys are covered under 1.4.4. |
+| 2.1.1 Keyboard (Level A) | Supports | Every control works from the keyboard. Windows' own file windows, which Phoebe opens, are keyboard operable. The zoom keys work too (see 1.4.4). |
 | 2.1.2 No Keyboard Trap (Level A) | Supports | Tab leaves every control, including the Text recognition list and the Tags tree. |
 | 2.1.4 Character Key Shortcuts (Level A) | Supports | There are no single-key shortcuts. The arrow, Home and End keys act only inside the focused tab list or Tags tree, as their patterns expect. |
 | 2.2.1 Timing Adjustable (Level A) | Supports | No time limits apply to the user. |
@@ -124,7 +124,7 @@ All testing for this report was done on 30 December 2026 on the source code of 0
 | 1.3.4 Orientation (Level AA) | Supports | Works in any orientation and width. |
 | 1.3.5 Identify Input Purpose (Level AA) | Supports | The one field about the user, the name for the record, has `autocomplete="name"`. |
 | 1.4.3 Contrast (Minimum) (Level AA) | Supports | Measured from pixels in every state and both themes: 6.07 to 1 or more. No axe-core contrast violations. Pictures of the user's pages show the document's own colours. |
-| 1.4.4 Resize Text (Level AA) | Partially Supports | The screens reflow with nothing lost at 320 CSS pixels wide, the width of 400 percent zoom. The saved report and record open in a browser, where zoom works as usual. Phoebe's own window can't be zoomed: Ctrl+Plus, Ctrl+Minus and Ctrl with the mouse wheel do nothing there (checked on the installed window on 31 December 2026). The window does follow Windows' own text size setting; this was seen at 110 percent, and larger settings and display scale were not tested. Corrected on 31 December 2026: this row first said that Ctrl with the mouse wheel zooms the window. |
+| 1.4.4 Resize Text (Level AA) | Supports | Text enlarges to 200 percent in Phoebe's window with Ctrl+Plus and back with Ctrl+Minus and Ctrl+0, and Ctrl with the mouse wheel zooms too (measured on the installed 0.0.38). At 200 percent the first screen reflows with nothing cut off. The other screens were not looked at zoomed in the window itself; in the browser test every main screen reflowed with nothing lost at 320 CSS pixels wide, the width of 400 percent zoom. The window also follows Windows' own text size setting, measured up to 200 percent. Windows' display scale was not tested. The saved report and record open in a browser, where zoom works as usual. |
 | 1.4.5 Images of Text (Level AA) | Supports | Phoebe's interface uses no images of text. Pictures of the user's document pages are essential: they show the user where a problem is in their own file. |
 | 1.4.10 Reflow (Level AA) | Supports | At 320 CSS pixels the page, the saved report and the record don't scroll sideways. Wide data tables scroll inside their own named, focusable region, which the criterion allows for data tables. |
 | 1.4.11 Non-text Contrast (Level AA) | Supports | Control edges and checkboxes measured 3 to 1 or more, and the focus outline is visible against what is behind it. Icon colours were measured for the November report and have not changed. |
